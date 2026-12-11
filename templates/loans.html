@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Circulation | DATAHUB{% endblock %}{% block page_heading %}Circulation{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Book circulation</h1><p>Track issued books, due dates and returns.</p></div><a class="btn primary" href="{{ url_for('issue_loan') }}">＋ Issue a book</a></div>
+<div class="panel"><div class="filter-tabs"><a class="{{ 'selected' if not status else '' }}" href="{{ url_for('loans') }}">All records</a><a class="{{ 'selected' if status == 'active' else '' }}" href="{{ url_for('loans',status='active') }}">Active</a><a class="{{ 'selected' if status == 'overdue' else '' }}" href="{{ url_for('loans',status='overdue') }}">Overdue</a><a class="{{ 'selected' if status == 'returned' else '' }}" href="{{ url_for('loans',status='returned') }}">Returned</a></div>
+<div class="table-wrap"><table><thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for l in loans %}<tr><td><b>{{ l.title }}</b><small class="subline">Loan #{{ l.loan_id }}</small></td><td>{{ l.full_name }}<small class="subline">{{ l.email }}</small></td><td>{{ l.issue_date.strftime('%d %b %Y') }}</td><td>{{ l.due_date.strftime('%d %b %Y') }}</td><td><span class="pill {{ 'returned' if l.display_status == 'Returned' else ('overdue' if l.display_status == 'Overdue' else 'pending') }}">{{ l.display_status }}</span></td><td>{% if not l.return_date %}<form method="post" action="{{ url_for('return_loan',loan_id=l.loan_id) }}" onsubmit="return confirm('Confirm book return?')"><button class="mini-btn">Mark returned</button></form>{% else %}<span class="muted">Returned {{ l.return_date.strftime('%d %b') }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6"><div class="empty">No circulation records for this filter.</div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

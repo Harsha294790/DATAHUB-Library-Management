@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Issue a book | DATAHUB{% endblock %}{% block page_heading %}Issue a book{% endblock %}
+{% block content %}
+<div class="form-panel"><div class="form-heading"><h1>Issue a book</h1><p>Select an available book and an active library member.</p></div>
+{% if not books %}<div class="flash error">No available books. Add books or record returns first.</div>{% endif %}
+{% if not members %}<div class="flash error">No active members found. Register an active member first.</div>{% endif %}
+<form method="post" class="data-form"><div class="form-grid">
+<label class="wide">Book *<select name="book_id" required><option value="">Choose a book</option>{% for b in books %}<option value="{{ b.book_id }}">{{ b.title }} — {{ b.available_copies }} available</option>{% endfor %}</select></label>
+<label class="wide">Member *<select name="member_id" required><option value="">Choose a member</option>{% for m in members %}<option value="{{ m.member_id }}">{{ m.full_name }} ({{ m.email }})</option>{% endfor %}</select></label>
+<label>Issue date<input type="date" name="issue_date" value="{{ today.isoformat() }}" required></label>
+<label>Due date<input type="date" name="due_date" value="{{ due_default.isoformat() }}" required></label>
+</div><div class="form-actions"><a class="btn ghost" href="{{ url_for('loans') }}">Cancel</a><button class="btn primary" {% if not books or not members %}disabled{% endif %}>Confirm issue</button></div></form></div>
+{% endblock %}

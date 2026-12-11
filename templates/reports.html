@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reports | DATAHUB{% endblock %}{% block page_heading %}Reports{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Library reports</h1><p>Summaries generated directly from relational database queries.</p></div><a class="btn secondary" href="{{ url_for('export_books') }}">↓ Export book CSV</a></div>
+<div class="two-col">
+<div class="panel"><div class="panel-heading"><div><h3>Collection by category</h3><p>GROUP BY with COUNT and SUM</p></div></div><div class="table-wrap"><table><thead><tr><th>Category</th><th>Titles</th><th>Copies</th></tr></thead><tbody>{% for c in categories %}<tr><td><b>{{ c.category_name }}</b></td><td>{{ c.book_titles }}</td><td>{{ c.copies }}</td></tr>{% else %}<tr><td colspan="3">No categories available.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel"><div class="panel-heading"><div><h3>Borrowing activity</h3><p>Monthly issue count</p></div></div><div class="popular-list">{% for m in monthly %}<div class="month-row"><span>{{ m.month }}</span><div class="bar-track"><div class="bar-fill" style="width:{{ [m.issues * 12,100]|min }}%"></div></div><b>{{ m.issues }}</b></div>{% else %}<div class="empty">No borrowing activity yet.</div>{% endfor %}</div></div>
+</div>
+<div class="tip-banner"><div class="tip-symbol">⌘</div><div><b>Database operations behind these reports</b><p>These views use SQL JOIN, GROUP BY, COUNT, SUM and date formatting to retrieve meaningful information from multiple related tables.</p></div></div>
+{% endblock %}

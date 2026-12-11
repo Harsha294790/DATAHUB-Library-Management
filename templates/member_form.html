@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | DATAHUB{% endblock %}{% block page_heading %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="form-panel"><div class="form-heading"><h1>{{ heading }}</h1><p>Member information is stored securely in the library database.</p></div>
+<form method="post" class="data-form"><div class="form-grid">
+<label class="wide">Full name *<input name="full_name" required value="{{ member.full_name if member else '' }}"></label>
+<label>Email address *<input type="email" name="email" required value="{{ member.email if member else '' }}"></label>
+<label>Phone number<input name="phone" value="{{ member.phone if member else '' }}"></label>
+<label class="wide">Address<textarea name="address" rows="3">{{ member.address if member else '' }}</textarea></label>
+<label>Membership status<select name="status"><option {{ 'selected' if not member or member.status == 'Active' else '' }}>Active</option><option {{ 'selected' if member and member.status == 'Inactive' else '' }}>Inactive</option></select></label>
+</div><div class="form-actions"><a class="btn ghost" href="{{ url_for('members') }}">Cancel</a><button class="btn primary">Save member</button></div></form></div>
+{% endblock %}

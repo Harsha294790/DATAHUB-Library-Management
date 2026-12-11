@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Overview | DATAHUB{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h1>Your library, in one place.</h1><p>Monitor collections, members and circulation activity.</p></div><a class="btn primary" href="{{ url_for('issue_loan') }}">＋ Issue a book</a></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Total book titles</span><span class="stat-icon purple">▤</span></div><strong>{{ stats.books }}</strong><small>Unique titles in catalogue</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Total copies</span><span class="stat-icon blue">▣</span></div><strong>{{ stats.copies }}</strong><small>{{ stats.available }} currently available</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Active members</span><span class="stat-icon green">♙</span></div><strong>{{ stats.members }}</strong><small>Registered readers</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Books on loan</span><span class="stat-icon orange">⇄</span></div><strong>{{ stats.issued }}</strong><small>{{ stats.overdue }} overdue returns</small></div>
+</div>
+<div class="two-col">
+  <div class="panel"><div class="panel-heading"><div><h3>Recent circulation</h3><p>Latest issue and return activity</p></div><a href="{{ url_for('loans') }}" class="text-link">View all →</a></div>
+    {% if recent %}<div class="table-wrap"><table><thead><tr><th>Book / Member</th><th>Due date</th><th>Status</th></tr></thead><tbody>
+    {% for r in recent %}<tr><td><b>{{ r.title }}</b><small class="subline">{{ r.full_name }}</small></td><td>{{ r.due_date.strftime('%d %b %Y') }}</td><td><span class="pill {{ 'returned' if r.status == 'Returned' else 'pending' }}">{{ r.status }}</span></td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty">No circulation activity yet. Issue your first book to get started.</div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-heading"><div><h3>Popular books</h3><p>Most borrowed titles</p></div><a href="{{ url_for('books') }}" class="text-link">Catalogue →</a></div>
+    {% if popular %}<div class="popular-list">{% for p in popular %}<div class="popular-item"><div class="book-cover">{{ p.title[:1]|upper }}</div><div class="popular-info"><b>{{ p.title }}</b><small>{{ p.author }}</small></div><span class="borrow-count">{{ p.borrow_count }} loans</span></div>{% endfor %}</div>{% else %}<div class="empty">Add books to see popular titles.</div>{% endif %}
+  </div>
+</div>
+<div class="tip-banner"><div class="tip-symbol">✦</div><div><b>Keep your catalogue organized</b><p>Use the search and category filters to retrieve records quickly. Export your book catalogue whenever you need a report.</p></div><a href="{{ url_for('books') }}">Explore catalogue →</a></div>
+{% endblock %}

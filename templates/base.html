@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DATAHUB Library{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">D</span><span>DATAHUB<small>LIBRARY SYSTEM</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+      <a class="{{ 'active' if request.endpoint in ['books','add_book','edit_book'] else '' }}" href="{{ url_for('books') }}"><span>▤</span> Book catalogue</a>
+      <a class="{{ 'active' if request.endpoint in ['members','add_member','edit_member'] else '' }}" href="{{ url_for('members') }}"><span>♙</span> Members</a>
+      <a class="{{ 'active' if request.endpoint in ['loans','issue_loan'] else '' }}" href="{{ url_for('loans') }}"><span>⇄</span> Circulation</a>
+      <a class="{{ 'active' if request.endpoint == 'reports' else '' }}" href="{{ url_for('reports') }}"><span>▥</span> Reports</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Database workspace</b><small>MySQL connected on app use</small></div></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">LIBRARY MANAGEMENT</span><h2>{% block page_heading %}Workspace{% endblock %}</h2></div><div class="top-actions"><span class="today">{{ today.strftime('%d %b %Y') }}</span><div class="avatar">L</div></div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button type="button" class="dismiss" onclick="this.parentElement.remove()">×</button></div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>DATAHUB <span>•</span> Library Management System <span class="footer-right">Academic DBMS Project</span></footer>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
