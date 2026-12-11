@@ -17,7 +17,9 @@ DB_CONFIG = {
     "port": int(os.getenv("DB_PORT", "3306")),
     "user": os.getenv("DB_USER", "root"),
     "password": os.getenv("DB_PASSWORD", ""),
-    "database": os.getenv("DB_NAME", "library_db"),
+    "database": os.getenv("DB_NAME", "defaultdb"),
+    "ssl_ca": os.getenv("DB_SSL_CA", "ca.pem"),
+    "ssl_verify_cert": True,
 }
 
 def get_db():
